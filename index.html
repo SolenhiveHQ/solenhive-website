@@ -257,7 +257,7 @@
     .section-head p { grid-column: 8 / span 5; color: var(--muted); align-self: end; }
 
     /* ── Platform tabs ── */
-    .tabs { display: grid; grid-template-columns: repeat(5, minmax(0, 1fr)); column-gap: clamp(16px, 2.4vw, 32px); border-bottom: 1px solid var(--line); margin-bottom: clamp(32px, 4vw, 48px); }
+    .tabs { display: grid; grid-template-columns: repeat(6, minmax(0, 1fr)); column-gap: clamp(16px, 2.4vw, 32px); border-bottom: 1px solid var(--line); margin-bottom: clamp(32px, 4vw, 48px); }
     .tab {
       display: flex;
       flex-direction: column;
@@ -624,6 +624,7 @@
               <li><b>Tag &amp; pixel compliance <span class="status">Live</span></b><span>Finds missing, silent, and duplicate tags on every client site.</span></li>
               <li><b>Client reporting <span class="status">Live</span></b><span>GA4 and Google Ads reports in your branding, without the monthly rebuild.</span></li>
               <li><b>Retainers &amp; billing <span class="status">Live</span></b><span>Hours, carryover, statements, and payment links, built for agencies.</span></li>
+              <li><b>Data aggregation <span class="status">Live</span></b><span>Scattered data brought into one clean feed.</span></li>
               <li><b>Paid media analytics <span class="status building">In build</span></b><span>Every platform and location in one view, with budget checks.</span></li>
               <li><b>Search &amp; AI visibility <span class="status building">In build</span></b><span>SEO checks plus whether AI assistants find and recommend you.</span></li>
             </ul>
@@ -651,13 +652,14 @@
         <div class="wrap">
           <div class="grid section-head">
             <h2>Inside the platform.</h2>
-            <p>Five modules on one multi-tenant platform, each client's data kept separate. Switch them on per client, under our name or yours.</p>
+            <p>Six modules on one multi-tenant platform, each client's data kept separate. Switch them on per client, under our name or yours.</p>
           </div>
 
           <div class="tabs" role="tablist" aria-label="Platform modules">
             <button class="tab" type="button" role="tab" id="tab-tags" aria-controls="panel-tags" aria-selected="true"><span class="tname">Tag &amp; pixel compliance</span><span class="status">Live</span></button>
             <button class="tab" type="button" role="tab" id="tab-reporting" aria-controls="panel-reporting" aria-selected="false" tabindex="-1"><span class="tname">Client reporting</span><span class="status">Live</span></button>
             <button class="tab" type="button" role="tab" id="tab-billing" aria-controls="panel-billing" aria-selected="false" tabindex="-1"><span class="tname">Retainers &amp; billing</span><span class="status">Live</span></button>
+            <button class="tab" type="button" role="tab" id="tab-data" aria-controls="panel-data" aria-selected="false" tabindex="-1"><span class="tname">Data aggregation</span><span class="status">Live</span></button>
             <button class="tab" type="button" role="tab" id="tab-analytics" aria-controls="panel-analytics" aria-selected="false" tabindex="-1"><span class="tname">Paid media analytics</span><span class="status building">In build</span></button>
             <button class="tab" type="button" role="tab" id="tab-search" aria-controls="panel-search" aria-selected="false" tabindex="-1"><span class="tname">Search &amp; AI visibility</span><span class="status building">In build</span></button>
           </div>
@@ -729,6 +731,20 @@
               </div>
               <figcaption>Two real cycles from the live app, client details removed.</figcaption>
             </figure>
+          </div>
+
+          <div class="panel grid panel-grid" role="tabpanel" id="panel-data" aria-labelledby="tab-data" tabindex="0" hidden>
+            <div class="panel-copy">
+              <h3>All your data in one place.</h3>
+              <p>We bring scattered data together, clean it, and deliver it ready for your dashboards, reports, and tools.</p>
+            </div>
+            <ol class="flow" aria-label="How data aggregation works">
+              <li class="node"><b>Combine</b><span>Separate sources, one structure</span></li>
+              <li class="link" aria-hidden="true"></li>
+              <li class="node"><b>Clean</b><span>Matched, deduplicated, and consistent</span></li>
+              <li class="link" aria-hidden="true"></li>
+              <li class="node out"><b>Put to work</b><span>In your dashboards, reports, and tools</span></li>
+            </ol>
           </div>
 
           <div class="panel grid panel-grid" role="tabpanel" id="panel-analytics" aria-labelledby="tab-analytics" tabindex="0" hidden>
@@ -890,7 +906,7 @@
 
   <footer class="site-footer">
     <div class="wrap">
-      <p>&copy; 2026 Marc Carlton LLC. Solenhive is operated by Marc Carlton LLC.</p>
+      <p>&copy; 2026 Solenhive, LLC.</p>
       <ul class="footer-links">
         <li><a href="/privacy-policy.html">Privacy</a></li>
         <li><a href="/terms-of-service.html">Terms</a></li>
