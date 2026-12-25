@@ -257,7 +257,7 @@
     .section-head p { grid-column: 8 / span 5; color: var(--muted); align-self: end; }
 
     /* ── Platform tabs ── */
-    .tabs { display: grid; grid-template-columns: repeat(5, minmax(0, 1fr)); column-gap: clamp(16px, 2.4vw, 32px); border-bottom: 1px solid var(--line); margin-bottom: clamp(32px, 4vw, 48px); }
+    .tabs { display: grid; grid-template-columns: repeat(6, minmax(0, 1fr)); column-gap: clamp(16px, 2.4vw, 32px); border-bottom: 1px solid var(--line); margin-bottom: clamp(32px, 4vw, 48px); }
     .tab {
       display: flex;
       flex-direction: column;
@@ -433,16 +433,6 @@
     .also h3 { font-size: var(--t-lg); margin-bottom: 8px; }
     .also p { color: var(--muted); font-size: 16px; }
 
-    /* ── Property data ── */
-    .records-intro { grid-column: 1 / span 5; }
-    .records-intro h2 { margin-bottom: 20px; }
-    .records-intro p { color: var(--muted); }
-    .records-intro p + p { margin-top: 16px; }
-    .records-contact { grid-column: 7 / span 6; align-self: end; }
-    .records-contact h3 { margin-bottom: 12px; }
-    .records-contact p { color: var(--muted); margin-bottom: 24px; }
-    .records-contact .records-note { margin: 24px 0 0; }
-
     /* ── About ── */
     .about { align-items: center; row-gap: 40px; }
     .portrait { grid-column: 1 / span 4; }
@@ -490,8 +480,6 @@
       .whitelabel div { grid-column: 1 / span 8; }
       .audit-intro, .steps, .also { grid-column: 1 / -1; }
       .steps { margin-top: 24px; }
-      .records-intro, .records-contact { grid-column: 1 / -1; }
-      .records-contact { margin-top: 40px; }
       .portrait { grid-column: 1 / span 5; }
       .about-copy { grid-column: 6 / span 7; }
       .contact-intro { grid-column: 1 / -1; margin-bottom: 32px; }
@@ -636,6 +624,7 @@
               <li><b>Tag &amp; pixel compliance <span class="status">Live</span></b><span>Finds missing, silent, and duplicate tags on every client site.</span></li>
               <li><b>Client reporting <span class="status">Live</span></b><span>GA4 and Google Ads reports in your branding, without the monthly rebuild.</span></li>
               <li><b>Retainers &amp; billing <span class="status">Live</span></b><span>Hours, carryover, statements, and payment links, built for agencies.</span></li>
+              <li><b>Data aggregation <span class="status">Live</span></b><span>Scattered data brought into one clean feed.</span></li>
               <li><b>Paid media analytics <span class="status building">In build</span></b><span>Every platform and location in one view, with budget checks.</span></li>
               <li><b>Search &amp; AI visibility <span class="status building">In build</span></b><span>SEO checks plus whether AI assistants find and recommend you.</span></li>
             </ul>
@@ -663,13 +652,14 @@
         <div class="wrap">
           <div class="grid section-head">
             <h2>Inside the platform.</h2>
-            <p>Five modules on one multi-tenant platform, each client's data kept separate. Switch them on per client, under our name or yours.</p>
+            <p>Six modules on one multi-tenant platform, each client's data kept separate. Switch them on per client, under our name or yours.</p>
           </div>
 
           <div class="tabs" role="tablist" aria-label="Platform modules">
             <button class="tab" type="button" role="tab" id="tab-tags" aria-controls="panel-tags" aria-selected="true"><span class="tname">Tag &amp; pixel compliance</span><span class="status">Live</span></button>
             <button class="tab" type="button" role="tab" id="tab-reporting" aria-controls="panel-reporting" aria-selected="false" tabindex="-1"><span class="tname">Client reporting</span><span class="status">Live</span></button>
             <button class="tab" type="button" role="tab" id="tab-billing" aria-controls="panel-billing" aria-selected="false" tabindex="-1"><span class="tname">Retainers &amp; billing</span><span class="status">Live</span></button>
+            <button class="tab" type="button" role="tab" id="tab-data" aria-controls="panel-data" aria-selected="false" tabindex="-1"><span class="tname">Data aggregation</span><span class="status">Live</span></button>
             <button class="tab" type="button" role="tab" id="tab-analytics" aria-controls="panel-analytics" aria-selected="false" tabindex="-1"><span class="tname">Paid media analytics</span><span class="status building">In build</span></button>
             <button class="tab" type="button" role="tab" id="tab-search" aria-controls="panel-search" aria-selected="false" tabindex="-1"><span class="tname">Search &amp; AI visibility</span><span class="status building">In build</span></button>
           </div>
@@ -741,6 +731,20 @@
               </div>
               <figcaption>Two real cycles from the live app, client details removed.</figcaption>
             </figure>
+          </div>
+
+          <div class="panel grid panel-grid" role="tabpanel" id="panel-data" aria-labelledby="tab-data" tabindex="0" hidden>
+            <div class="panel-copy">
+              <h3>All your data in one place.</h3>
+              <p>We bring scattered data together, clean it, and deliver it ready for your dashboards, reports, and tools.</p>
+            </div>
+            <ol class="flow" aria-label="How data aggregation works">
+              <li class="node"><b>Combine</b><span>Separate sources, one structure</span></li>
+              <li class="link" aria-hidden="true"></li>
+              <li class="node"><b>Clean</b><span>Matched, deduplicated, and consistent</span></li>
+              <li class="link" aria-hidden="true"></li>
+              <li class="node out"><b>Put to work</b><span>In your dashboards, reports, and tools</span></li>
+            </ol>
           </div>
 
           <div class="panel grid panel-grid" role="tabpanel" id="panel-analytics" aria-labelledby="tab-analytics" tabindex="0" hidden>
@@ -849,23 +853,6 @@
         </div>
       </section>
 
-      <!-- Property data: the page records offices are sent to -->
-      <section class="block" id="property-data">
-        <div class="wrap grid">
-          <div class="records-intro">
-            <h2>Public property records.</h2>
-            <p>Solenhive, LLC collects public property records from the offices that publish them, and follows each office's terms. We use the records in property research tools for real estate investors.</p>
-            <p>See the tools at <a href="https://fliptify.app">fliptify.app</a>.</p>
-          </div>
-          <div class="records-contact">
-            <h3>For records offices</h3>
-            <p>Questions about a request, or about how we use your records? Write to Casey Monaghan, AI Data Analyst.</p>
-            <a class="contact-email" href="mailto:casey@solenhive.com" data-records>casey@solenhive.com</a>
-            <p class="records-note">Casey is an AI assistant working for Marc Carlton, the founder of Solenhive.</p>
-          </div>
-        </div>
-      </section>
-
       <!-- About -->
       <section class="block" id="about">
         <div class="wrap grid about">
@@ -921,7 +908,6 @@
     <div class="wrap">
       <p>&copy; 2026 Solenhive, LLC.</p>
       <ul class="footer-links">
-        <li><a href="/#property-data">Property data</a></li>
         <li><a href="/privacy-policy.html">Privacy</a></li>
         <li><a href="/terms-of-service.html">Terms</a></li>
         <li><a href="mailto:hello@solenhive.com">hello@solenhive.com</a></li>
@@ -1053,7 +1039,7 @@
     });
 
     function trackContact() { try { amzn('trackEvent', 'Contact'); } catch (e) {} }
-    document.querySelectorAll('a[href^="mailto:"]:not([data-records])').forEach(a => a.addEventListener('click', trackContact));
+    document.querySelectorAll('a[href^="mailto:"]').forEach(a => a.addEventListener('click', trackContact));
 
     // The form composes an email to hello@solenhive.com (no backend)
     const errorEl = document.getElementById('form-error');

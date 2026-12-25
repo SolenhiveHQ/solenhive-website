@@ -33,10 +33,9 @@ solenhive-website/
 
 ## Positioning and copy rules — never violate these
 
-- **Never name products on the public site.** Describe capabilities only (tag & pixel compliance, client reporting, retainers & billing, paid media analytics, search & AI visibility). Products get white-labeled by partners, so names stay off the site, the legal pages, and meta tags. One exception: the Property data section links to fliptify.app.
-- **Property data section:** keep it general, with no place names. Always say plainly that Casey is an AI assistant working for Marc Carlton.
+- **Never name products on the public site.** Describe capabilities only (tag & pixel compliance, client reporting, retainers & billing, data aggregation, paid media analytics, search & AI visibility). Products get white-labeled by partners, so names stay off the site, the legal pages, and meta tags.
 - Headline: "We run the media." | "We build the tools." — one per half of the split hero. Media side speaks to multi-location brands; tools side to agencies and resellers.
-- The page covers both sides equally: the platform (all five modules), the media practice, and the audit. The scan is proof, not the whole story.
+- The page covers both sides equally: the platform (all six modules), the media practice, and the audit. The scan is proof, not the whole story.
 - Mark a module "Live" only if it runs in production today; otherwise "In build". Never list planning-stage ideas.
 - **No employer references** anywhere in this repo (no current employer, no automaker brand names). The founder bio stays as written unless Marc changes it.
 - No client names, logos, screenshots, or results without the client's written sign-off.
@@ -106,13 +105,12 @@ The **tag waterfall** in the platform's first tab — a browser-style timeline o
 ## Home page sections (in order)
 1. **Header** — sticky; logo left; Platform · Findings · Media (slides the hero) · About; "Book an audit"; hamburger below 900px (Escape closes it)
 2. **Sliding split hero** — left: "For multi-location brands / We run the media." (h1); right: "For agencies and resellers / We build the tools." The mark is a drag handle (`role="slider"`, arrow keys, Home/End, Enter centers) on the hive-line seam. Snap points: 24 / 50 / 76. Dragging or "How we run media" / "See the platform" opens that side: its intro is replaced by detail (media practice areas, or the four modules), and the other side narrows to its headline plus a "Show media" / "Show tools" button. Height `clamp(520px, 66vh, 640px)`. Below 901px there is no slider: halves stack, the seam turns horizontal with the mark on it, and the same buttons expand each side's detail in place. The nav's "Media" link slides to the media side.
-3. **Platform** (`#platform`) — five accessible tabs (arrow keys, Home, End): Tag & pixel compliance (waterfall + punchline), Client reporting (flow), Retainers & billing (two real cycles), Paid media analytics (In build; real planner output), Search & AI visibility (In build; discovery, context, consumption flow); then the white-label statement
+3. **Platform** (`#platform`) — six accessible tabs (arrow keys, Home, End): Tag & pixel compliance (waterfall + punchline), Client reporting (flow), Retainers & billing (two real cycles), Data aggregation (flow), Paid media analytics (In build; real planner output), Search & AI visibility (In build; discovery, context, consumption flow); then the white-label statement
 4. **Findings** (`#findings`) — what broken tracking costs the media budget: four findings from the scan + coverage table (the bridge between the two sides)
 5. **Audit** (`#audit`) — four numbered steps, plus fractional media leadership and measurement setup
-6. **Property data** (`#property-data`) — public records statement, fliptify.app link, and the contact for records offices (casey@solenhive.com); linked from every footer
-7. **About** (`#about`) — founder photo and bio
-8. **Contact** (`#contact`) — form that composes an email to hello@solenhive.com (no backend yet), with inline validation messages
-9. **Footer** — legal line, Property data, Privacy, Terms, email
+6. **About** (`#about`) — founder photo and bio
+7. **Contact** (`#contact`) — form that composes an email to hello@solenhive.com (no backend yet), with inline validation messages
+8. **Footer** — legal line, Privacy, Terms, email
 
 Any element with `data-interest="…"` pre-selects that option in the contact form when clicked.
 
@@ -135,7 +133,7 @@ Any element with `data-interest="…"` pre-selects that option in the contact fo
 ---
 
 ## Tracking
-- Amazon Ad Tag in `index.html` `<head>`: PageView on load, `Contact` event on any mailto click and form submit, except the records-office address (`data-records`), which is not a sales lead.
+- Amazon Ad Tag in `index.html` `<head>`: PageView on load, `Contact` event on any mailto click and form submit.
 - The tag is NOT loaded when the browser sends Global Privacy Control or Do Not Track (a no-op `window.amzn` is set first). No `<noscript>` pixel: it can't check those signals. The Privacy Policy promises this behavior — keep them in sync.
 - No GA4 yet. When adding it, apply the same signal check, add consent handling, and update the Privacy Policy in the same change.
 
@@ -149,6 +147,7 @@ Any element with `data-interest="…"` pre-selects that option in the contact fo
 - Big visual changes go to a preview branch first; merge to `master` after Marc approves
 - `master` is the Vercel production branch; every push auto-deploys
 - No build step — static files deploy as-is
+- `.vercelignore` keeps `*.md` files out of the published site
 - Custom domain: `solenhive.com`
 
 ---
