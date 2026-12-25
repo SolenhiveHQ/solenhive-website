@@ -1,7 +1,7 @@
 # Solenhive Website — Claude Code Instructions
 
 ## Project overview
-Single-page marketing site for Solenhive: paid media strategy plus the software that checks every tag is doing its job, sold to agencies and multi-location brands, white-label ready. Operated by Marc Carlton LLC. Static HTML/CSS/JS on Vercel.
+Single-page marketing site for Solenhive: paid media strategy plus the software that checks every tag is doing its job, sold to agencies and multi-location brands, white-label ready. Operated by Solenhive, LLC. Static HTML/CSS/JS on Vercel.
 
 ## Tech stack
 - Pure HTML, CSS, JavaScript — no frameworks, no build tools
@@ -33,7 +33,8 @@ solenhive-website/
 
 ## Positioning and copy rules — never violate these
 
-- **Never name products on the public site.** Describe capabilities only (tag & pixel compliance, client reporting, retainers & billing, paid media analytics, search & AI visibility). Products get white-labeled by partners, so names stay off the site, the legal pages, and meta tags.
+- **Never name products on the public site.** Describe capabilities only (tag & pixel compliance, client reporting, retainers & billing, paid media analytics, search & AI visibility). Products get white-labeled by partners, so names stay off the site, the legal pages, and meta tags. One exception: the Property data section links to fliptify.app.
+- **Property data section:** keep it general, with no place names. Always say plainly that Casey is an AI assistant working for Marc Carlton.
 - Headline: "We run the media." | "We build the tools." — one per half of the split hero. Media side speaks to multi-location brands; tools side to agencies and resellers.
 - The page covers both sides equally: the platform (all five modules), the media practice, and the audit. The scan is proof, not the whole story.
 - Mark a module "Live" only if it runs in production today; otherwise "In build". Never list planning-stage ideas.
@@ -108,17 +109,18 @@ The **tag waterfall** in the platform's first tab — a browser-style timeline o
 3. **Platform** (`#platform`) — five accessible tabs (arrow keys, Home, End): Tag & pixel compliance (waterfall + punchline), Client reporting (flow), Retainers & billing (two real cycles), Paid media analytics (In build; real planner output), Search & AI visibility (In build; discovery, context, consumption flow); then the white-label statement
 4. **Findings** (`#findings`) — what broken tracking costs the media budget: four findings from the scan + coverage table (the bridge between the two sides)
 5. **Audit** (`#audit`) — four numbered steps, plus fractional media leadership and measurement setup
-6. **About** (`#about`) — founder photo and bio
-7. **Contact** (`#contact`) — form that composes an email to hello@solenhive.com (no backend yet), with inline validation messages
-8. **Footer** — legal line, Privacy, Terms, email
+6. **Property data** (`#property-data`) — public records statement, fliptify.app link, and the contact for records offices (casey@solenhive.com); linked from every footer
+7. **About** (`#about`) — founder photo and bio
+8. **Contact** (`#contact`) — form that composes an email to hello@solenhive.com (no backend yet), with inline validation messages
+9. **Footer** — legal line, Property data, Privacy, Terms, email
 
 Any element with `data-interest="…"` pre-selects that option in the contact form when clicked.
 
 ### Footer legal line (all pages, identical)
-`&copy; <year> Marc Carlton LLC. Solenhive is operated by Marc Carlton LLC.` — update the year each January.
+`&copy; <year> Solenhive, LLC.` — update the year each January.
 
 ### Legal pages
-- Operator is defined as "Marc Carlton LLC, doing business as Solenhive". Bump the page's effective date whenever its content (not just styling) changes.
+- Operator is defined as "Solenhive, LLC". Bump the page's effective date whenever its content (not just styling) changes.
 
 ---
 
@@ -133,7 +135,7 @@ Any element with `data-interest="…"` pre-selects that option in the contact fo
 ---
 
 ## Tracking
-- Amazon Ad Tag in `index.html` `<head>`: PageView on load, `Contact` event on any mailto click and form submit.
+- Amazon Ad Tag in `index.html` `<head>`: PageView on load, `Contact` event on any mailto click and form submit, except the records-office address (`data-records`), which is not a sales lead.
 - The tag is NOT loaded when the browser sends Global Privacy Control or Do Not Track (a no-op `window.amzn` is set first). No `<noscript>` pixel: it can't check those signals. The Privacy Policy promises this behavior — keep them in sync.
 - No GA4 yet. When adding it, apply the same signal check, add consent handling, and update the Privacy Policy in the same change.
 

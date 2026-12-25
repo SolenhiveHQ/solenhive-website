@@ -433,6 +433,16 @@
     .also h3 { font-size: var(--t-lg); margin-bottom: 8px; }
     .also p { color: var(--muted); font-size: 16px; }
 
+    /* ── Property data ── */
+    .records-intro { grid-column: 1 / span 5; }
+    .records-intro h2 { margin-bottom: 20px; }
+    .records-intro p { color: var(--muted); }
+    .records-intro p + p { margin-top: 16px; }
+    .records-contact { grid-column: 7 / span 6; align-self: end; }
+    .records-contact h3 { margin-bottom: 12px; }
+    .records-contact p { color: var(--muted); margin-bottom: 24px; }
+    .records-contact .records-note { margin: 24px 0 0; }
+
     /* ── About ── */
     .about { align-items: center; row-gap: 40px; }
     .portrait { grid-column: 1 / span 4; }
@@ -480,6 +490,8 @@
       .whitelabel div { grid-column: 1 / span 8; }
       .audit-intro, .steps, .also { grid-column: 1 / -1; }
       .steps { margin-top: 24px; }
+      .records-intro, .records-contact { grid-column: 1 / -1; }
+      .records-contact { margin-top: 40px; }
       .portrait { grid-column: 1 / span 5; }
       .about-copy { grid-column: 6 / span 7; }
       .contact-intro { grid-column: 1 / -1; margin-bottom: 32px; }
@@ -837,6 +849,23 @@
         </div>
       </section>
 
+      <!-- Property data: the page records offices are sent to -->
+      <section class="block" id="property-data">
+        <div class="wrap grid">
+          <div class="records-intro">
+            <h2>Public property records.</h2>
+            <p>Solenhive, LLC collects public property records from the offices that publish them, and follows each office's terms. We use the records in property research tools for real estate investors.</p>
+            <p>See the tools at <a href="https://fliptify.app">fliptify.app</a>.</p>
+          </div>
+          <div class="records-contact">
+            <h3>For records offices</h3>
+            <p>Questions about a request, or about how we use your records? Write to Casey Monaghan, AI Data Analyst.</p>
+            <a class="contact-email" href="mailto:casey@solenhive.com" data-records>casey@solenhive.com</a>
+            <p class="records-note">Casey is an AI assistant working for Marc Carlton, the founder of Solenhive.</p>
+          </div>
+        </div>
+      </section>
+
       <!-- About -->
       <section class="block" id="about">
         <div class="wrap grid about">
@@ -890,8 +919,9 @@
 
   <footer class="site-footer">
     <div class="wrap">
-      <p>&copy; 2026 Marc Carlton LLC. Solenhive is operated by Marc Carlton LLC.</p>
+      <p>&copy; 2026 Solenhive, LLC.</p>
       <ul class="footer-links">
+        <li><a href="/#property-data">Property data</a></li>
         <li><a href="/privacy-policy.html">Privacy</a></li>
         <li><a href="/terms-of-service.html">Terms</a></li>
         <li><a href="mailto:hello@solenhive.com">hello@solenhive.com</a></li>
@@ -1023,7 +1053,7 @@
     });
 
     function trackContact() { try { amzn('trackEvent', 'Contact'); } catch (e) {} }
-    document.querySelectorAll('a[href^="mailto:"]').forEach(a => a.addEventListener('click', trackContact));
+    document.querySelectorAll('a[href^="mailto:"]:not([data-records])').forEach(a => a.addEventListener('click', trackContact));
 
     // The form composes an email to hello@solenhive.com (no backend)
     const errorEl = document.getElementById('form-error');
